@@ -1,0 +1,14 @@
+p {
+    color: black;  
+}
+h2 {
+    color: purple;
+}
+h4 {
+    color: orangered;
+}
+.img2 {
+float: right;
+max-width: 600px;
+margin-left: 20px;
+}

@@ -1,0 +1,64 @@
+<html>
+
+<head>
+    <%- include ('partials/header1.ejs') %>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+     <style>
+        body {
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 80vh;
+        }
+        
+        .password-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .password-container input[type="password"],
+        .password-container input[type="text"] {
+            padding-right: 30px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #333;
+        }
+    </style>
+    
+</head>
+
+<body>
+    <%- include ('partials/navbar2.ejs') %>
+        <div class="container">
+            <h2>Add MP</h2>
+            <form method="post">
+                <label for="id">MP ID</label>
+                <input type="text" id="id" name="id" required placeholder="Enter MP ID">
+                <label for="name">MP Name</label>
+                <input type="text" id="name" name="name" required placeholder="Enter MP Name">
+                <label for="party">Political party</label> 
+                <input type="text" id="party" name="party" required placeholder="Enter party name">
+                <button type="submit" class="btn btn-primary">Add MP</button>
+            </form>
+        </div>
+        <% if (typeof message !== 'undefined' && message) { %>
+  <script>
+    alert("<%= message %>");
+  </script>
+<% } %>
+</body>
+
+</html>

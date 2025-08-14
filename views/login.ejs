@@ -1,0 +1,76 @@
+<html>
+
+<head>
+    <%- include ('partials/header1.ejs') %>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+     <style>
+        body {
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 80vh;
+        }
+        
+        .password-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .password-container input[type="password"],
+        .password-container input[type="text"] {
+            padding-right: 30px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #333;
+        }
+    </style>
+    
+</head>
+
+<body>
+    <%- include ('partials/navbar1.ejs') %>
+        <div class="container">
+            <h1>Login/Register</h1>
+            <br>
+            <form action="/auth" method="post">
+                <input type="text" name="username" placeholder="User Name" id="username" required>
+                <!-- <input type="password" name="password" placeholder="Password" id="password" required> -->
+                <div class="password-container">
+                <input type="password" name="password" placeholder="Password" id="password" required>
+                <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+            </div>
+                <input type="submit" value="Login">
+            </form>
+            <br>
+            <h4><a href="register">Register</a></h4>
+        </div>
+        <script>
+        // Toggle password visibility
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function () {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+
+            // Toggle the eye / eye-slash icon
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+    </script>
+</body>
+
+</html>
